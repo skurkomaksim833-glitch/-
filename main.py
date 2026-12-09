@@ -6,9 +6,6 @@ def ask_float(prompt, minimum):
     while True:
         text = input(prompt)
 
-        # Запятую заменяем на точку, чтобы можно было ввести 3,5.
-        text = text.replace(",", ".")
-
         try:
             value = float(text)
         except ValueError:
