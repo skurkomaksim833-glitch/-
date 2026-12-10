@@ -2,7 +2,6 @@ from logic import compare_options, find_best_option, make_customers
 
 
 def ask_float(prompt, minimum):
-    """Спрашивает число, пока пользователь не введёт его правильно."""
     while True:
         text = input(prompt)
 
@@ -20,7 +19,6 @@ def ask_float(prompt, minimum):
 
 
 def ask_int(prompt, minimum, maximum):
-    """Спрашивает целое число в заданных пределах."""
     while True:
         text = input(prompt)
 
@@ -42,7 +40,6 @@ def ask_int(prompt, minimum, maximum):
 
 
 def show_help():
-    """Печатает краткое описание программы."""
     print()
     print("Программа сравнивает, сколько бариста выгодно поставить на смену.")
     print("Она случайно создаёт поток клиентов и считает очередь.")
@@ -51,7 +48,6 @@ def show_help():
 
 
 def run_calculation():
-    """Спрашивает параметры смены и показывает результаты."""
     print()
     print("Смена длится 2 часа (120 минут).")
 
@@ -62,7 +58,6 @@ def run_calculation():
     salary = ask_float("Зарплата бариста, руб/час: ", 0.0)
     profit = ask_float("Прибыль с одного заказа, руб: ", 0.0)
 
-    # Клиенты создаются один раз, чтобы все варианты сравнивались честно.
     customers = make_customers(clients_per_hour, service_time)
 
     options = compare_options(
@@ -97,7 +92,6 @@ def run_calculation():
 
 
 def main():
-    """Показывает меню и ждёт выбора пользователя."""
     while True:
         print()
         print("==========================================")
